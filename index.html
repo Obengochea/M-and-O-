@@ -3,96 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Odette & Madison — We Eloped Party</title>
+<title>Odette & Madison — February 27, 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Instrument+Serif&family=Pinyon+Script&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --sky:#e9fbfd;
-    --cream:#fffdf9;
-    --red:#c81b18;
-    --red-soft:rgba(200,27,24,.18);
-    --text:#3b2b2b;
-    --muted:#7a6464;
+    --sky:#f1ecf6;
+    --cream:#faf7fc;
+    --red:#5f162e;
+    --line:#c8302a;
+    --red-soft:rgba(95,22,46,.18);
+    --text:#3d1a26;
+    --muted:#7d5f69;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--sky);color:var(--text)}
   body{font-family:"DM Sans",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
   a{color:var(--red)}
   img{display:block;max-width:100%}
-  .serif{font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1}
+  .serif{font-family:"Instrument Serif",Georgia,serif;-webkit-text-stroke:.6px currentColor}
 
   .wrap{position:relative;max-width:920px;margin:0 auto;padding:26px 22px 70px}
 
   /* header + tabs */
   header{text-align:center;padding-top:8px}
   .names{color:var(--red);letter-spacing:.3em;text-transform:uppercase;font-size:13px;font-weight:600;display:flex;justify-content:center;gap:12px;align-items:center}
-  .star{display:inline-block;width:9px;height:9px;background:var(--red);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+  .star{display:inline-block;width:9px;height:9px;background:var(--line);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
   nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin:18px 0 4px}
-  nav a{color:var(--red);text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;font-weight:500;text-decoration:none;padding:8px 14px;border:1px solid transparent;border-radius:999px;transition:background .2s,border-color .2s}
+  nav a{font-family:"Courier Prime",monospace;color:var(--red);text-transform:uppercase;letter-spacing:.1em;font-size:13.5px;font-weight:700;text-decoration:none;padding:8px 14px;border:1px solid transparent;border-radius:999px;transition:background .2s,border-color .2s}
   nav a:hover{border-color:var(--red-soft)}
-  nav a[aria-current="page"]{border-color:var(--red);background:#fff}
+  nav a[aria-current="page"]{border-color:var(--line);background:#fff}
 
   section{display:none;animation:fade .45s ease}
   section.on{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:400;color:var(--red);margin:0;line-height:1}
+  h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;-webkit-text-stroke:.6px currentColor;font-weight:400;color:var(--red);margin:0;line-height:1}
   h2{font-size:clamp(40px,7vw,60px);text-align:center;margin:26px 0 6px}
   .kicker{text-align:center;color:var(--muted);font-size:15px;margin:0 0 28px}
 
   /* inner pages sit on a calm cream panel */
-  .panel{background:var(--cream);border-radius:24px;padding:10px clamp(18px,4vw,40px) 36px;box-shadow:0 18px 40px -30px rgba(122,18,16,.35)}
+  .panel{background:var(--cream);border-radius:24px;padding:10px clamp(18px,4vw,40px) 36px;box-shadow:0 18px 40px -30px rgba(95,22,46,.35)}
 
   /* home */
   .hero{position:relative;text-align:center;padding:34px 0 0}
-  .hero h1{font-size:clamp(68px,13vw,128px);letter-spacing:-.02em;line-height:.92}
-  .party{width:min(480px,78%);margin:-4px auto 0}
+  .hero h1{font-size:clamp(64px,12.5vw,124px);text-transform:uppercase;letter-spacing:.01em;line-height:.86;-webkit-text-stroke:1.6px currentColor}
+  .hero h1 .amp{display:block;font-size:.62em;line-height:1;margin:.04em 0 .02em}
+  .invite{font-family:"Pinyon Script",cursive;color:var(--red);font-size:clamp(30px,5.4vw,44px);line-height:1.5;margin:22px 0 0}
+  .spark{position:absolute;width:22px;height:22px;background:var(--line);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);pointer-events:none}
   .bow{position:absolute;top:0;width:clamp(48px,8vw,70px);pointer-events:none}
   .bow.l{left:0}.bow.r{right:0;transform:scaleX(-1)}
-  .disco-wrap{position:absolute;right:9%;top:6px;width:clamp(76px,13vw,128px);transform-origin:50% 0;animation:sway 6s ease-in-out infinite}
+  .disco-wrap{position:absolute;right:6%;top:6px;width:clamp(76px,13vw,128px);transform-origin:50% 0;animation:sway 6s ease-in-out infinite}
   .disco{transform-origin:50% 0;transition:transform .25s ease-out,filter .25s ease-out;will-change:transform}
   @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-  .candles{position:absolute;left:8%;top:90px;width:clamp(56px,9vw,88px)}
-  @media (max-width:640px){.candles{display:none}.disco-wrap{width:54px;top:46px;right:4%}.hero{padding-top:52px}.bow{width:44px}}
+  .candles{position:absolute;left:3%;top:250px;width:clamp(56px,9vw,88px)}
+  @media (max-width:640px){.candles{display:none}.spark{display:none}.disco-wrap{width:44px;top:46px;right:1%}.hero{padding-top:52px}.bow{width:44px}}
   @media (prefers-reduced-motion:reduce){.disco-wrap{animation:none}.disco{transition:none}}
 
   .infobar{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;margin:30px auto 0;max-width:700px;text-align:center}
   .infobar>div{padding:6px 14px}
-  .infobar>div+div{border-left:1px solid var(--red-soft)}
-  .big{font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--red);font-size:50px;line-height:1}
-  .small{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--muted)}
-  .venue{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:15px;color:var(--red)}
+  .infobar>div+div{border-left:1.5px solid var(--line)}
+  .big{font-family:"Instrument Serif",Georgia,serif;-webkit-text-stroke:.6px currentColor;color:var(--red);font-size:50px;line-height:1}
+  .small{font-family:"Courier Prime",monospace;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--text)}
+  .venue{font-family:"Courier Prime",monospace;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:17px;color:var(--red)}
   @media (max-width:640px){.infobar{grid-template-columns:1fr}.infobar>div+div{border-left:0;border-top:1px solid var(--red-soft);margin-top:10px;padding-top:14px}}
 
   .photo{margin:44px auto 0;max-width:740px;padding:12px 12px 14px;background:#fff;border-radius:6px;transform:rotate(-1.2deg);box-shadow:0 18px 36px -22px rgba(60,20,20,.45)}
   .photo img{filter:grayscale(1) contrast(1.02);border-radius:2px}
-  .caption{font-family:"Fraunces",Georgia,serif;font-style:italic;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:300;font-size:28px;text-align:center;margin-top:12px;color:var(--red)}
+  .caption{font-family:"Pinyon Script",cursive;font-size:34px;text-align:center;margin-top:12px;color:var(--red)}
 
   .countdown{display:flex;justify-content:center;gap:14px;margin:38px 0 0;flex-wrap:wrap}
   .countdown div{min-width:82px;text-align:center;border:1px solid var(--red-soft);border-radius:14px;padding:10px 6px;background:#fff}
-  .countdown b{display:block;font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:400;color:var(--red);font-size:38px;line-height:1.1}
-  .countdown span{text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--muted)}
+  .countdown b{display:block;font-family:"Instrument Serif",Georgia,serif;-webkit-text-stroke:.6px currentColor;font-weight:400;color:var(--red);font-size:38px;line-height:1.1}
+  .countdown span{font-family:"Courier Prime",monospace;text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted)}
   .center{text-align:center}
 
   /* schedule */
   .timeline{max-width:600px;margin:0 auto;position:relative}
   .timeline:before{content:"";position:absolute;left:104px;top:10px;bottom:10px;border-left:1px dashed var(--red-soft)}
   .ev{display:grid;grid-template-columns:88px 1fr;gap:34px;padding:14px 0;position:relative}
-  .ev:after{content:"";position:absolute;left:98px;top:22px;width:13px;height:13px;background:var(--red);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-  .ev .t{font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--red);font-size:26px;text-align:right;line-height:1.1}
+  .ev:after{content:"";position:absolute;left:98px;top:22px;width:13px;height:13px;background:var(--line);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+  .ev .t{font-family:"Instrument Serif",Georgia,serif;-webkit-text-stroke:.6px currentColor;color:var(--red);font-size:26px;text-align:right;line-height:1.1}
   .ev h3{font-family:"DM Sans",sans-serif;font-variation-settings:normal;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:14px;color:var(--text);margin-top:4px}
   .ev p{margin:4px 0 0;color:var(--muted)}
   .when{text-align:center;margin:6px auto 4px}
-  .hours{font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--red);font-size:clamp(44px,8vw,64px);line-height:1.1;margin-top:6px}
+  .hours{font-family:"Instrument Serif",Georgia,serif;-webkit-text-stroke:.6px currentColor;color:var(--red);font-size:clamp(44px,8vw,64px);line-height:1.1;margin-top:6px}
   .note{max-width:600px;margin:24px auto 0;text-align:center;border:1px solid var(--red-soft);border-radius:14px;padding:14px 18px;background:#fff}
   .note b{color:var(--red);letter-spacing:.1em;font-size:13px}
   .art{width:120px;margin:28px auto 0;opacity:.9}
 
   /* cards */
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-  .card{background:#fff;border:1px solid #f1dcd9;border-radius:16px;padding:20px 20px 22px}
+  .card{background:#fff;border:1px solid #e6dcea;border-radius:16px;padding:20px 20px 22px}
   .card h3{font-size:26px;margin:0 0 6px}
   .card p{margin:6px 0;color:var(--text)}
   .card .tag{text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:600;color:var(--red);margin-bottom:6px}
@@ -105,7 +108,7 @@
   .rsvp{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;max-width:800px;margin:0 auto}
   .rsvp .photo{margin:0;transform:rotate(1.5deg)}
   .rsvp-box{text-align:center}
-  .rsvp-box .deadline{font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--red);font-size:34px;line-height:1.1;margin:8px 0 14px}
+  .rsvp-box .deadline{font-family:"Instrument Serif",Georgia,serif;-webkit-text-stroke:.6px currentColor;color:var(--red);font-size:34px;line-height:1.1;margin:8px 0 14px}
   @media (max-width:700px){.rsvp{grid-template-columns:1fr}}
 
   footer{text-align:center;margin-top:50px;letter-spacing:.2em;text-transform:uppercase;font-size:11.5px;color:var(--red)}
@@ -117,7 +120,7 @@
 
 <div class="wrap">
   <header>
-    <div class="names"><span>Odette</span><span class="star"></span><span>Madison</span></div>
+    <div class="names"><span>O</span><span class="star"></span><span>M</span></div>
     <nav id="nav">
       <a href="#home">Home</a>
       <a href="#schedule">Schedule</a>
@@ -134,17 +137,18 @@
       <img class="bow r" src="img/bow.png" alt="" aria-hidden="true">
       <div class="disco-wrap" aria-hidden="true"><img class="disco" id="disco" src="img/disco.png" alt=""></div>
       <img class="candles" src="img/candles.png" alt="" aria-hidden="true">
-      <h1>We<br>Eloped</h1>
-      <img class="party" src="img/party.png" alt="Party">
+      <span class="spark" style="left:18%;top:80px" aria-hidden="true"></span><span class="spark" style="left:15%;top:190px;width:28px;height:28px" aria-hidden="true"></span><span class="spark" style="right:13%;top:240px;width:16px;height:16px" aria-hidden="true"></span>
+      <h1>Odette<span class="amp">&amp;</span>Madison</h1>
+      <p class="invite">invite you to celebrate<br>their wedding day!</p>
     </div>
 
     <div class="infobar">
-      <div><div class="big" data-f="dateDay"></div><div class="small" data-f="dateMonth"></div></div>
+      <div><div class="big">[<span data-f="dateDay"></span>]</div><div class="small" data-f="dateMonth"></div></div>
       <div><div class="venue" data-f="venueName"></div><div class="small" data-f="venueAddress"></div></div>
       <div><div class="small">Starts at</div><div class="big" data-f="time"></div></div>
     </div>
 
-    <div class="countdown" id="countdown" aria-label="Countdown to the party">
+    <div class="countdown" id="countdown" aria-label="Countdown to the wedding">
       <div><b id="cd-d">–</b><span>Days</span></div>
       <div><b id="cd-h">–</b><span>Hours</span></div>
       <div><b id="cd-m">–</b><span>Minutes</span></div>
@@ -153,7 +157,7 @@
     <figure class="photo" style="margin-left:auto;margin-right:auto">
       <img src="img/kiss.jpg" alt="Odette and Madison under the cherry blossoms">
     </figure>
-    <div class="caption">just married, let's party</div>
+    <div class="caption">we can't wait to celebrate with you</div>
 
     <div class="center" style="margin-top:22px"><a class="btn" href="#rsvp">RSVP</a></div>
   </section>
@@ -236,14 +240,14 @@ const CONFIG = {
   venueName: "Emily's Garden",
   venueAddress: "327 SW 2nd St, Fort Lauderdale, FL 33312",
   venueAddressFull: "327 SW 2nd St, Fort Lauderdale, FL 33312",
-  dressCode: "[Cocktail chic — a pop of red welcome]",
+  dressCode: "[Cocktail attire]",
   partyHours: "6 PM – 10 PM",
   airports: [
     { code: "FLL", name: "Fort Lauderdale–Hollywood International", text: "The closest airport, about a 10–15 minute drive to downtown." },
     { code: "MIA", name: "Miami International", text: "More flight options, about a 40 minute drive." }
   ],
   parking: "[Parking details at the venue, or rideshare drop-off instructions]",
-  hotelNote: "A few favorites near the party",
+  hotelNote: "A few favorites near the venue",
   hotels: [
     { tag: "Hotel", name: "Riverside Hotel Fort Lauderdale", text: "620 East Las Olas Boulevard, Fort Lauderdale, FL 33301<br>(954) 467-0671", url: "https://www.riversidehotel.com/" },
     { tag: "Hotel", name: "Flow Hotel Fort Lauderdale", text: "221 Southwest 1st Avenue, Fort Lauderdale, FL 33301<br>(954) 824-9933", url: "https://www.flow.life/properties/fort-lauderdale" }
@@ -253,7 +257,7 @@ const CONFIG = {
     { tag: "Registry", name: "[Store name]", text: "[A short note]", url: "" },
     { tag: "Fund", name: "Honeymoon fund", text: "[A short note]", url: "" }
   ],
-  rsvpBy: "[RSVP date]",
+  rsvpBy: "January 31, 2027",
   rsvpUrl: "",   // paste your RSVP form link here (Google Form, Zola, The Knot, etc.)
   rsvpAlt: "Or text [name] at [phone]."
 };
@@ -285,7 +289,7 @@ function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("sh
 // countdown
 function tick(){
   const ms = new Date(CONFIG.partyStart) - new Date();
-  if (ms <= 0) { $("#countdown").innerHTML = '<div style="min-width:240px"><b>Party time</b><span>See you on the dance floor</span></div>'; return; }
+  if (ms <= 0) { $("#countdown").innerHTML = '<div style="min-width:240px"><b>Today’s the day</b><span>See you in the garden</span></div>'; return; }
   $("#cd-d").textContent = Math.floor(ms/864e5);
   $("#cd-h").textContent = Math.floor(ms/36e5)%24;
   $("#cd-m").textContent = Math.floor(ms/6e4)%60;
