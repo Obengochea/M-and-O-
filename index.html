@@ -191,7 +191,7 @@
       <div class="card">
         <div class="tag">Getting there</div>
         <h3>Parking & rides</h3>
-        <p data-f="parking"></p>
+        <div id="parking"></div>
       </div>
     </div>
     <h2 class="sub">Where to stay</h2>
@@ -246,7 +246,11 @@ const CONFIG = {
     { code: "FLL", name: "Fort Lauderdale–Hollywood International", text: "The closest airport, about a 10–15 minute drive to downtown." },
     { code: "MIA", name: "Miami International", text: "More flight options, about a 40 minute drive." }
   ],
-  parking: "Emily’s Garden sits in the lively Himmarshee district, which gets busy on Saturday nights, so plan a few extra minutes. Easiest option: rideshare (Uber/Lyft) right to 327 SW 2nd St. Driving? Two public garages are a short walk away: the Arts & Science District Garage (101 SW 5th Ave) and the County GovGarage (151 SW 2nd St, just east of the railroad tracks). Street parking nearby is limited.",
+  parkingIntro: "Emily’s Garden is in the lively Himmarshee district, which gets busy on Saturday nights, so plan a few extra minutes. Rideshare (Uber/Lyft) to 327 SW 2nd St is the easiest option. Street parking nearby is limited.",
+  parkingSpots: [
+    { name: "Arts & Science District Garage", addr: "101 SW 5th Ave (entrance on SW 5th Ave)", text: "City garage about two blocks west of the venue. Open 24 hours. Pay with cash or card at the machine, or with the PayByPhone app." },
+    { name: "County GovGarage", addr: "151 SW 2nd St", text: "Broward County garage a few blocks east, just past the railroad tracks. The exit is open 24/7, so you can leave any time." }
+  ],
   hotelNote: "A few favorites near the venue",
   hotels: [
     { tag: "Hotel", name: "Riverside Hotel Fort Lauderdale", text: "620 East Las Olas Boulevard, Fort Lauderdale, FL 33301<br>(954) 467-0671", url: "https://www.riversidehotel.com/" },
@@ -269,6 +273,7 @@ document.querySelectorAll("[data-f]").forEach(el => { el.textContent = CONFIG[el
 // cards
 const cardHTML = (c, cta) => `<div class="card">${c.tag ? `<div class="tag">${c.tag}</div>` : ""}<h3>${c.name}</h3><p>${c.text}</p>
   <a class="btn" href="${c.url || "#"}" ${c.url ? 'target="_blank" rel="noopener"' : 'aria-disabled="true"'}>${c.url ? cta : "Link coming soon"}</a></div>`;
+$("#parking").innerHTML = `<p>${CONFIG.parkingIntro}</p>` + CONFIG.parkingSpots.map(p => `<p style="margin:12px 0 0"><b style="color:var(--red)">${p.name}</b><br>${p.addr}<br><span style="color:var(--muted)">${p.text}</span><br><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.addr.split(" (")[0] + ", Fort Lauderdale, FL")}" target="_blank" rel="noopener">Directions</a></p>`).join("");
 $("#airports").innerHTML = CONFIG.airports.map(a => `<p style="margin:10px 0 0"><b style="color:var(--red);letter-spacing:.06em">${a.code}</b> · ${a.name}<br><span style="color:var(--muted)">${a.text}</span></p>`).join("");
 $("#hotels").innerHTML = CONFIG.hotels.map(h => cardHTML(h, "View")).join("");
 $("#registryCards").innerHTML = CONFIG.registry.map(r => cardHTML(r, "View")).join("");
